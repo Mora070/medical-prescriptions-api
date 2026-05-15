@@ -248,6 +248,11 @@ src/
   prisma/
 ```
 
+# Production
+
+Swagger URL:
+
+https://medical-prescriptions-api-production.up.railway.app/docs
 ---
 
 # Autor
