@@ -99,7 +99,7 @@ npm run start:dev
 
 ---
 
-# Swagger
+## 7. Swagger
 
 Disponible en:
 
@@ -195,6 +195,7 @@ Ejemplo:
 GET /api/prescriptions?page=1&limit=10&status=pending
 
 ```bash
+
 GET /api/admin/prescriptions?status=pending
 ```
 
@@ -213,7 +214,7 @@ GET /api/admin/prescriptions?startDate=2026-05-01&endDate=2026-05-31
 
 ---
 
-# Docker
+## Docker
 
 ## Levantar contenedores
 
@@ -250,4 +251,4 @@ src/
 
 # Autor
 
-Prueba técnica desarrollada con NestJS + Prisma.
+Prueba técnica desarrollada con NestJS + Prisma - Erick Mora.
