@@ -1,0 +1,49 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+
+    container_name: prescriptions_postgres
+
+    restart: always
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: prescriptions_db
+
+    ports:
+      - '5432:5432'
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: .
+
+    container_name: prescriptions_backend
+
+    restart: always
+
+    depends_on:
+      - postgres
+
+    ports:
+      - '3000:3000'
+
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/prescriptions_db?schema=public
+
+      JWT_ACCESS_SECRET: access_secret
+
+      JWT_ACCESS_TTL: 15m
+
+      JWT_REFRESH_SECRET: refresh_secret
+
+      JWT_REFRESH_TTL: 7d
+
+      APP_ORIGIN: http://localhost:3000
+
+volumes:
+  postgres_data:
