@@ -16,10 +16,15 @@ async function bootstrap() {
   app.use(helmet());
 
   // CORS
-  app.enableCors({
-    origin: configService.get<string>('APP_ORIGIN'),
-    credentials: true,
-  });
+app.enableCors({
+  origin: [
+    'http://localhost:3001',
+
+    'https://medical-prescriptions-frontend.vercel.app',
+  ],
+
+  credentials: true,
+});
 
   // Prefijo global
   app.setGlobalPrefix('api');
