@@ -193,6 +193,7 @@ Ejemplo:
 
 ```bash
 GET /api/prescriptions?page=1&limit=10&status=pending
+```
 
 ```bash
 
